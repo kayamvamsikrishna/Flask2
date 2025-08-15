@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        input { margin: 5px; }
+    </style>
+</head>
+<body>
+    <center>
+        <h1>Dealing with Web Forms in Flask</h1>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            {{ form.name.label }} {{ form.name }} <br>
+            {% if form.name.errors %}
+                <ul style="color: red;">
+                    {% for error in form.name.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <br>
+            {{ form.submit }}
+        </form>
+    </center>
+</body>
+</html>
